@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chenkrest Bank Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: '#061a3a',
+            navyDark: '#031126',
+            primary: '#1d5cff',
+          },
+          boxShadow: {
+            card: '0 10px 30px rgba(15, 23, 42, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .donut-chart {
+      background:
+        radial-gradient(circle at center, white 0 48%, transparent 49%),
+        conic-gradient(
+          #2563eb 0 39.8%,
+          #38bdf8 39.8% 61.2%,
+          #22c55e 61.2% 71.9%,
+          #f59e0b 71.9% 81.6%,
+          #f43f5e 81.6% 89.2%,
+          #8b5cf6 89.2% 100%
+        );
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-900">
+
+  <div class="min-h-screen lg:flex">
+
+    <!-- Sidebar -->
+    <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 bg-gradient-to-b from-navyDark via-navy to-[#031126] px-5 py-6 text-white lg:block">
+      <div class="mb-9 flex items-center gap-3">
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-blue-600 text-3xl font-bold text-blue-500">
+          K
+        </div>
+        <div>
+          <h1 class="text-2xl font-extrabold leading-6">CHENKREST</h1>
+          <p class="text-lg font-semibold tracking-wide">BANK</p>
+        </div>
+      </div>
+
+      <nav class="space-y-2">
+        <a href="#" class="flex items-center gap-4 rounded-xl bg-blue-700 px-5 py-4 font-semibold shadow-lg shadow-blue-950/40">
+          <span class="text-xl">▦</span>
+          Dashboard
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">▣</span>
+          Accounts
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">⇄</span>
+          Transactions
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">↔</span>
+          Transfer
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">▰</span>
+          Pay Bills
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">▭</span>
+          Cards
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">♧</span>
+          Savings
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">♢</span>
+          Loans
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">↗</span>
+          Investments
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">⌂</span>
+          Reports
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">⚙</span>
+          Settings
+        </a>
+
+        <a href="#" class="flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+          <span class="text-xl">?</span>
+          Help & Support
+        </a>
+      </nav>
+
+      <div class="mt-7 rounded-2xl bg-blue-900/70 p-5 shadow-lg">
+        <div class="mb-4 flex items-center gap-3">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500 text-3xl">
+            📊
+          </div>
+          <div>
+            <h3 class="font-bold">Refer & Earn</h3>
+            <p class="mt-1 text-xs leading-5 text-blue-100">Invite your friends and get $50 rewarded.</p>
+          </div>
+        </div>
+        <a href="#" class="font-semibold text-blue-300">
+          Invite Now →
+        </a>
+      </div>
+
+      <a href="#" class="absolute bottom-8 left-5 right-5 flex items-center gap-4 rounded-xl px-5 py-4 text-slate-200 hover:bg-white/10">
+        <span class="text-xl">↪</span>
+        Logout
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="w-full lg:ml-72">
+
+      <!-- Header -->
+      <header class="sticky top-0 z-30 border-b border-slate-200/60 bg-slate-50/90 backdrop-blur">
+        <div class="flex items-center justify-between px-5 py-5 lg:px-10">
+          <div>
+            <h2 class="text-2xl font-extrabold md:text-3xl">
+              Welcome back, Alex 👋
+            </h2>
+            <p class="mt-1 text-sm text-slate-500 md:text-base">
+              Here’s what's happening with your accounts today.
+            </p>
+          </div>
+
+          <div class="hidden items-center gap-7 xl:flex">
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-slate-400">⌕</span>
+              <input
+                type="text"
+                placeholder="Search anything..."
+                class="h-14 w-80 rounded-xl border border-slate-200 bg-white pl-12 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+              />
+            </div>
+
+            <div class="relative text-2xl">
+              🔔
+              <span class="absolute -right-1 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">3</span>
+            </div>
+
+            <div class="text-2xl">✉️</div>
+
+            <div class="h-10 w-px bg-slate-200"></div>
+
+            <div class="flex items-center gap-4">
+              <img
+                src="https://i.pravatar.cc/100?img=12"
+                alt="User"
+                class="h-14 w-14 rounded-full object-cover ring-4 ring-white"
+              />
+              <div>
+                <h4 class="font-bold">Alex Morgan</h4>
+                <p class="text-sm font-semibold text-blue-600">Premium Member</p>
+              </div>
+              <span class="text-xl">⌄</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="space-y-6 px-5 py-6 lg:px-10">
+
+        <!-- Stat Cards -->
+        <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-6">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+            <div class="flex items-center gap-4">
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-100 text-2xl text-blue-700">💼</div>
+              <div>
+                <p class="text-sm font-semibold text-slate-500">Total Balance</p>
+                <h3 class="mt-2 text-2xl font-extrabold">$24,750.60</h3>
+                <p class="mt-2 text-xs font-medium text-green-600">↑ 4.35% vs last month</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+            <div class="flex items-center gap-4">
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-green-100 text-2xl text-green-700">💳</div>
+              <div>
+                <p class="text-sm font-semibold text-slate-500">Available Balance</p>
+                <h3 class="mt-2 text-2xl font-extrabold">$18,350.20</h3>
+                <p class="mt-2 text-xs font-medium text-slate-500">Updated just now</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+            <div class="flex items-center gap-4">
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-100 text-2xl text-emerald-700">📈</div>
+              <div>
+                <p class="text-sm font-semibold text-slate-500">Monthly Income</p>
+                <h3 class="mt-2 text-2xl font-extrabold">$6,750.00</h3>
+                <p class="mt-2 text-xs font-medium text-green-600">↑ 8.25% vs last month</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+            <div class="flex items-center gap-4">
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-red-100 text-2xl text-red-600">🛍️</div>
+              <div>
+                <p class="text-sm font-semibold text-slate-500">Monthly Spending</p>
+                <h3 class="mt-2 text-2xl font-extrabold">$2,890.40</h3>
+                <p class="mt-2 text-xs font-medium text-red-500">↓ 3.45% vs last month</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+            <div class="flex items-center gap-4">
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-purple-100 text-2xl text-purple-700">🐷</div>
+              <div>
+                <p class="text-sm font-semibold text-slate-500">Savings</p>
+                <h3 class="mt-2 text-2xl font-extrabold">$8,400.00</h3>
+                <p class="mt-2 text-xs font-medium text-green-600">↑ 5.20% vs last month</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+            <div class="flex items-center gap-4">
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-violet-100 text-2xl text-violet-700">🏦</div>
+              <div>
+                <p class="text-sm font-semibold text-slate-500">Active Loans</p>
+                <h3 class="mt-2 text-2xl font-extrabold">$15,230.00</h3>
+                <p class="mt-2 text-xs font-medium text-slate-500">2 Loans</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid gap-6 xl:grid-cols-12">
+
+          <!-- Left Area -->
+          <div class="space-y-6 xl:col-span-8">
+
+            <div class="grid gap-6 lg:grid-cols-2">
+              <!-- Spending Overview -->
+              <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+                <div class="mb-6 flex items-center justify-between">
+                  <h3 class="text-lg font-extrabold">Spending Overview</h3>
+                  <button class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">
+                    This Month ⌄
+                  </button>
+                </div>
+
+                <div class="grid items-center gap-7 md:grid-cols-2">
+                  <div class="relative mx-auto h-56 w-56 rounded-full donut-chart">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <h4 class="text-2xl font-extrabold">$2,890.40</h4>
+                      <p class="text-sm text-slate-500">Total Spent</p>
+                    </div>
+                  </div>
+
+                  <div class="space-y-4">
+                    <div class="grid grid-cols-[1fr_auto_auto] items-center gap-4 text-sm">
+                      <div class="flex items-center gap-3">
+                        <span class="h-3 w-3 rounded-full bg-blue-600"></span>
+                        <span>Housing</span>
+                      </div>
+                      <strong>$1,190.00</strong>
+                      <span class="text-slate-500">39.8%</span>
+                    </div>
+
+                    <div class="grid grid-cols-[1fr_auto_auto] items-center gap-4 text-sm">
+                      <div class="flex items-center gap-3">
+                        <span class="h-3 w-3 rounded-full bg-sky-400"></span>
+                        <span>Food & Dining</span>
+                      </div>
+                      <strong>$620.50</strong>
+                      <span class="text-slate-500">21.4%</span>
+                    </div>
+
+                    <div class="grid grid-cols-[1fr_auto_auto] items-center gap-4 text-sm">
+                      <div class="flex items-center gap-3">
+                        <span class="h-3 w-3 rounded-full bg-green-500"></span>
+                        <span>Transport</span>
+                      </div>
+                      <strong>$310.00</strong>
+                      <span class="text-slate-500">10.7%</span>
+                    </div>
+
+                    <div class="grid grid-cols-[1fr_auto_auto] items-center gap-4 text-sm">
+                      <div class="flex items-center gap-3">
+                        <span class="h-3 w-3 rounded-full bg-amber-500"></span>
+                        <span>Shopping</span>
+                      </div>
+                      <strong>$280.90</strong>
+                      <span class="text-slate-500">9.7%</span>
+                    </div>
+
+                    <div class="grid grid-cols-[1fr_auto_auto] items-center gap-4 text-sm">
+                      <div class="flex items-center gap-3">
+                        <span class="h-3 w-3 rounded-full bg-rose-500"></span>
+                        <span>Entertainment</span>
+                      </div>
+                      <strong>$220.00</strong>
+                      <span class="text-slate-500">7.6%</span>
+                    </div>
+
+                    <div class="grid grid-cols-[1fr_auto_auto] items-center gap-4 text-sm">
+                      <div class="flex items-center gap-3">
+                        <span class="h-3 w-3 rounded-full bg-violet-500"></span>
+                        <span>Utilities</span>
+                      </div>
+                      <strong>$309.00</strong>
+                      <span class="text-slate-500">10.8%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-6 text-center">
+                  <button class="rounded-xl border border-slate-200 px-6 py-3 text-sm font-bold text-blue-600">
+                    View Full Report →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Balance Trend -->
+              <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+                <div class="mb-6 flex items-center justify-between">
+                  <h3 class="text-lg font-extrabold">Balance Trend</h3>
+                  <button class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">
+                    Last 6 Months ⌄
+                  </button>
+                </div>
+
+                <div class="relative h-[290px]">
+                  <svg viewBox="0 0 620 300" class="h-full w-full">
+                    <defs>
+                      <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18" />
+                        <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+
+                    <line x1="60" y1="30" x2="590" y2="30" stroke="#e5e7eb" />
+                    <line x1="60" y1="100" x2="590" y2="100" stroke="#e5e7eb" />
+                    <line x1="60" y1="170" x2="590" y2="170" stroke="#e5e7eb" />
+                    <line x1="60" y1="240" x2="590" y2="240" stroke="#e5e7eb" />
+
+                    <text x="5" y="35" font-size="14" fill="#475569">$30K</text>
+                    <text x="5" y="105" font-size="14" fill="#475569">$20K</text>
+                    <text x="5" y="175" font-size="14" fill="#475569">$10K</text>
+                    <text x="20" y="245" font-size="14" fill="#475569">$0</text>
+
+                    <path
+                      d="M60 190 L150 145 L240 165 L330 120 L430 70 L540 72 L590 62 L590 240 L60 240 Z"
+                      fill="url(#areaGradient)"
+                    />
+
+                    <path
+                      d="M60 190 L150 145 L240 165 L330 120 L430 70 L540 72 L590 62"
+                      fill="none"
+                      stroke="#2563eb"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+
+                    <circle cx="60" cy="190" r="7" fill="#2563eb" stroke="white" stroke-width="3" />
+                    <circle cx="150" cy="145" r="7" fill="#2563eb" stroke="white" stroke-width="3" />
+                    <circle cx="240" cy="165" r="7" fill="#2563eb" stroke="white" stroke-width="3" />
+                    <circle cx="330" cy="120" r="7" fill="#2563eb" stroke="white" stroke-width="3" />
+                    <circle cx="430" cy="70" r="7" fill="#2563eb" stroke="white" stroke-width="3" />
+                    <circle cx="540" cy="72" r="7" fill="#2563eb" stroke="white" stroke-width="3" />
+                    <circle cx="590" cy="62" r="10" fill="#2563eb" stroke="#bfdbfe" stroke-width="8" />
+
+                    <text x="55" y="285" font-size="15" fill="#475569">Jan</text>
+                    <text x="140" y="285" font-size="15" fill="#475569">Feb</text>
+                    <text x="230" y="285" font-size="15" fill="#475569">Mar</text>
+                    <text x="320" y="285" font-size="15" fill="#475569">Apr</text>
+                    <text x="420" y="285" font-size="15" fill="#475569">May</text>
+                    <text x="540" y="285" font-size="15" fill="#475569">Jun</text>
+                  </svg>
+
+                  <div class="absolute right-8 top-24 rounded-xl bg-white px-4 py-3 text-sm shadow-card">
+                    <p class="font-semibold text-slate-500">Jun 2025</p>
+                    <p class="mt-1 font-extrabold text-slate-900">
+                      <span class="text-blue-600">●</span> $24,750.60
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+              <div class="mb-4 flex items-center justify-between">
+                <h3 class="text-lg font-extrabold">Recent Transactions</h3>
+                <a href="#" class="text-sm font-bold text-blue-600">View All</a>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full min-w-[820px] text-left text-sm">
+                  <thead>
+                    <tr class="border-y bg-slate-50 text-slate-500">
+                      <th class="px-4 py-3 font-bold">Date</th>
+                      <th class="px-4 py-3 font-bold">Description</th>
+                      <th class="px-4 py-3 font-bold">Category</th>
+                      <th class="px-4 py-3 font-bold">Payment Method</th>
+                      <th class="px-4 py-3 font-bold">Amount</th>
+                      <th class="px-4 py-3 font-bold">Status</th>
+                    </tr>
+                  </thead>
+
+                  <tbody class="divide-y divide-slate-100">
+                    <tr>
+                      <td class="px-4 py-4 text-slate-600">Jun 14, 2025</td>
+                      <td class="px-4 py-4">
+                        <div class="flex items-center gap-3">
+                          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-green-600 text-xs text-white">WF</span>
+                          <span class="font-semibold">Whole Foods Market</span>
+                        </div>
+                      </td>
+                      <td class="px-4 py-4">
+                        <span class="rounded-lg bg-blue-50 px-3 py-1 font-semibold text-blue-600">Food & Dining</span>
+                      </td>
+                      <td class="px-4 py-4 font-semibold">•••• 4821</td>
+                      <td class="px-4 py-4 font-bold">-$78.64</td>
+                      <td class="px-4 py-4">
+                        <span class="rounded-lg bg-green-100 px-3 py-1 font-semibold text-green-700">Completed</span>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="px-4 py-4 text-slate-600">Jun 13, 2025</td>
+                      <td class="px-4 py-4">
+                        <div class="flex items-center gap-3">
+                          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-black text-xs text-red-500">N</span>
+                          <span class="font-semibold">Netflix Subscription</span>
+                        </div>
+                      </td>
+                      <td class="px-4 py-4">
+                        <span class="rounded-lg bg-violet-50 px-3 py-1 font-semibold text-violet-600">Entertainment</span>
+                      </td>
+                      <td class="px-4 py-4 font-semibold">•••• 4821</td>
+                      <td class="px-4 py-4 font-bold">-$15.99</td>
+                      <td class="px-4 py-4">
+                        <span class="rounded-lg bg-green-100 px-3 py-1 font-semibold text-green-700">Completed</span>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="px-4 py-4 text-slate-600">Jun 12, 2025</td>
+                      <td class="px-4 py-4">
+                        <div class="flex items-center gap-3">
+                          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-green-500 text-white">$</span>
+                          <span class="font-semibold">Salary Deposit</span>
+                        </div>
+                      </td>
+                      <td class="px-4 py-4">
+                        <span class="rounded-lg bg-green-50 px-3 py-1 font-semibold text-green-600">Income</span>
+                      </td>
+                      <td class="px-4 py-4 font-semibold">•••• 2718</td>
+                      <td class="px-4 py-4 font-bold text-green-600">+$6,750.00</td>
+                      <td class="px-4 py-4">
+                        <span class="rounded-lg bg-green-100 px-3 py-1 font-semibold text-green-700">Completed</span>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="px-4 py-4 text-slate-600">Jun 11, 2025</td>
+                      <td class="px-4 py-4">
+                        <div class="flex items-center gap-3">
+                          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-black text-xs text-white">Uber</span>
+                          <span class="font-semibold">Uber Ride</span>
+                        </div>
+                      </td>
+                      <td class="px-4 py-4">
+                        <span class="rounded-lg bg-orange-50 px-3 py-1 font-semibold text-orange-600">Transport</span>
+                      </td>
+                      <td class="px-4 py-4 font-semibold">•••• 4821</td>
+                      <td class="px-4 py-4 font-bold">-$23.50</td>
+                      <td class="px-4 py-4">
+                        <span class="rounded-lg bg-green-100 px-3 py-1 font-semibold text-green-700">Completed</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Loans Overview -->
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+              <div class="grid gap-5 lg:grid-cols-[220px_1fr]">
+                <div class="border-slate-200 lg:border-r">
+                  <h3 class="mb-5 text-lg font-extrabold">Loans Overview</h3>
+                  <p class="text-sm text-slate-500">Total Loan Balance</p>
+                  <h4 class="mt-2 text-2xl font-extrabold">$15,230.00</h4>
+                  <p class="mt-3 font-semibold text-slate-600">2 Active Loans</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[650px] text-left text-sm">
+                    <thead>
+                      <tr class="text-slate-500">
+                        <th class="px-4 py-3">Loan</th>
+                        <th class="px-4 py-3">Loan Type</th>
+                        <th class="px-4 py-3">Outstanding Balance</th>
+                        <th class="px-4 py-3">Next Payment</th>
+                        <th class="px-4 py-3 text-right">
+                          <a href="#" class="font-bold text-blue-600">View All Loans</a>
+                        </th>
+                      </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-slate-100">
+                      <tr>
+                        <td class="px-4 py-4">
+                          <div class="flex items-center gap-3 font-semibold">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-green-100 text-green-600">⌂</span>
+                            Home Loan
+                          </div>
+                        </td>
+                        <td class="px-4 py-4">Mortgage</td>
+                        <td class="px-4 py-4 font-bold">$12,450.00</td>
+                        <td class="px-4 py-4">
+                          <p class="font-semibold">Jul 05, 2025</p>
+                          <p class="text-xs text-slate-500">$1,245.00</p>
+                        </td>
+                        <td class="px-4 py-4 text-right">
+                          <span class="rounded-lg bg-green-100 px-4 py-2 font-semibold text-green-700">On Track</span>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td class="px-4 py-4">
+                          <div class="flex items-center gap-3 font-semibold">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-100 text-purple-600">▣</span>
+                            Auto Loan
+                          </div>
+                        </td>
+                        <td class="px-4 py-4">Auto</td>
+                        <td class="px-4 py-4 font-bold">$2,780.00</td>
+                        <td class="px-4 py-4">
+                          <p class="font-semibold">Jun 20, 2025</p>
+                          <p class="text-xs text-slate-500">$310.00</p>
+                        </td>
+                        <td class="px-4 py-4 text-right">
+                          <span class="rounded-lg bg-green-100 px-4 py-2 font-semibold text-green-700">On Track</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Sidebar -->
+          <div class="space-y-6 xl:col-span-4">
+
+            <!-- Quick Actions -->
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+              <h3 class="mb-5 text-lg font-extrabold">Quick Actions</h3>
+
+              <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-3">
+                <button class="rounded-xl border border-slate-200 p-5 text-center transition hover:-translate-y-1 hover:shadow-card">
+                  <span class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-2xl text-blue-600">✈</span>
+                  <span class="font-bold">Transfer</span>
+                </button>
+
+                <button class="rounded-xl border border-slate-200 p-5 text-center transition hover:-translate-y-1 hover:shadow-card">
+                  <span class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-green-100 text-2xl text-green-600">💵</span>
+                  <span class="font-bold">Pay Bills</span>
+                </button>
+
+                <button class="rounded-xl border border-slate-200 p-5 text-center transition hover:-translate-y-1 hover:shadow-card">
+                  <span class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 text-2xl text-purple-600">⇩</span>
+                  <span class="font-bold">Deposit</span>
+                </button>
+
+                <button class="rounded-xl border border-slate-200 p-5 text-center transition hover:-translate-y-1 hover:shadow-card">
+                  <span class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100 text-2xl text-violet-600">🏦</span>
+                  <span class="font-bold">Apply Loan</span>
+                </button>
+
+                <button class="rounded-xl border border-slate-200 p-5 text-center transition hover:-translate-y-1 hover:shadow-card">
+                  <span class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-2xl text-orange-600">💳</span>
+                  <span class="font-bold">Loan Payment</span>
+                </button>
+
+                <button class="rounded-xl border border-slate-200 p-5 text-center transition hover:-translate-y-1 hover:shadow-card">
+                  <span class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-100 text-2xl text-orange-600">💳</span>
+                  <span class="font-bold">Cards</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- My Accounts -->
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+              <div class="mb-5 flex items-center justify-between">
+                <h3 class="text-lg font-extrabold">My Accounts</h3>
+                <a href="#" class="text-sm font-bold text-blue-600">View All</a>
+              </div>
+
+              <div class="space-y-5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-4">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white">💳</span>
+                    <div>
+                      <h4 class="font-bold">Primary Checking</h4>
+                      <p class="text-sm text-slate-500">•••• 4821</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <h4 class="font-extrabold">$18,350.20</h4>
+                    <p class="text-sm font-semibold text-green-600">Available</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-4">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-green-600 text-white">♧</span>
+                    <div>
+                      <h4 class="font-bold">Savings Account</h4>
+                      <p class="text-sm text-slate-500">•••• 2718</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <h4 class="font-extrabold">$8,400.00</h4>
+                    <p class="text-sm font-semibold text-green-600">Available</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-4">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-950 text-white">▭</span>
+                    <div>
+                      <h4 class="font-bold">Credit Card</h4>
+                      <p class="text-sm text-slate-500">•••• 1937</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <h4 class="font-extrabold">$2,385.60</h4>
+                    <p class="text-sm font-semibold text-red-500">Outstanding</p>
+                  </div>
+                </div>
+              </div>
+
+              <button class="mt-6 w-full rounded-xl border border-slate-200 py-4 font-bold text-blue-700">
+                View All Accounts →
+              </button>
+            </div>
+
+            <!-- Loan Due -->
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+              <h3 class="mb-5 text-lg font-extrabold">Loan Payment Due Soon</h3>
+
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-xl bg-purple-100 text-2xl text-purple-700">🗓</span>
+                  <div>
+                    <h4 class="font-bold">Home Loan</h4>
+                    <p class="text-sm text-slate-500">Due on Jul 05, 2025</p>
+                  </div>
+                </div>
+                <h4 class="text-lg font-extrabold">$1,245.00</h4>
+              </div>
+
+              <button class="mt-5 w-full rounded-xl bg-purple-100 py-4 font-bold text-blue-700">
+                Make Payment →
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
